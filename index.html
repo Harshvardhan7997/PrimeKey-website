@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Primekey Properties — Luxury Homes. Exceptional Experiences.</title>
+    <meta name="description" content="Step inside Primekey Properties. Explore premium luxury rooms including Hall, Bedroom, Kitchen, and Washroom with cinematic walkthroughs.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+    <!-- ===== PHASE 1: INTRO VIDEO ===== -->
+    <section class="intro-overlay" id="introOverlay">
+        <video
+            id="introVideo"
+            class="intro-video"
+            src="assets/Videos/intro-door.mp4"
+            muted
+            playsinline
+            preload="auto"
+        ></video>
+        <div class="intro-click-prompt" id="introPrompt">
+            <div class="prompt-ring">
+                <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+                    <circle cx="24" cy="24" r="22" stroke="rgba(255,255,255,0.25)" stroke-width="1"/>
+                    <circle cx="24" cy="24" r="22" stroke="url(#promptGrad)" stroke-width="1" stroke-dasharray="138" stroke-dashoffset="138" class="prompt-ring-arc"/>
+                    <defs>
+                        <linearGradient id="promptGrad" x1="0" y1="0" x2="48" y2="48">
+                            <stop offset="0%" stop-color="rgba(255,255,255,0.8)"/>
+                            <stop offset="100%" stop-color="rgba(255,255,255,0.2)"/>
+                        </linearGradient>
+                    </defs>
+                </svg>
+            </div>
+            <span class="prompt-text">CLICK TO ENTER</span>
+        </div>
+    </section>
+
+    <!-- ===== PHASE 2: ROOM SELECTION ===== -->
+    <section class="scene" id="scene">
+        <canvas id="particleCanvas"></canvas>
+        <div class="fog-layer fog-1"></div>
+        <div class="fog-layer fog-2"></div>
+        <div class="floor-reflection"></div>
+
+        <h1 class="title" id="title">EXPLORE YOUR HOUSE</h1>
+
+        <div class="prism-container" id="prismContainer">
+            <!-- Hall -->
+            <div class="prism-card" id="prism-hall" data-room="hall" data-color="255,165,60" data-video="assets/Videos/Hall.mp4">
+                <div class="prism-glow"></div>
+                <div class="prism-glass">
+                    <div class="prism-edge edge-t"></div>
+                    <div class="prism-edge edge-r"></div>
+                    <div class="prism-edge edge-b"></div>
+                    <div class="prism-edge edge-l"></div>
+                    <div class="prism-inner">
+                        <div class="room-img-wrap">
+                            <img src="Sections/Hall/0100.jpg" alt="Luxury Hall" class="room-img" loading="eager">
+                        </div>
+                        <div class="vol-light"></div>
+                    </div>
+                </div>
+                <div class="prism-reflect">
+                    <img src="Sections/Hall/0100.jpg" alt="" class="reflect-img">
+                </div>
+                <span class="room-label">Hall</span>
+            </div>
+
+            <!-- Bedroom -->
+            <div class="prism-card" id="prism-bedroom" data-room="bedroom" data-color="100,140,255" data-video="assets/Videos/Bedroom.mp4">
+                <div class="prism-glow"></div>
+                <div class="prism-glass">
+                    <div class="prism-edge edge-t"></div>
+                    <div class="prism-edge edge-r"></div>
+                    <div class="prism-edge edge-b"></div>
+                    <div class="prism-edge edge-l"></div>
+                    <div class="prism-inner">
+                        <div class="room-img-wrap">
+                            <img src="Sections/Bedroom/0200.jpg" alt="Luxury Bedroom" class="room-img" loading="eager">
+                        </div>
+                        <div class="vol-light"></div>
+                    </div>
+                </div>
+                <div class="prism-reflect">
+                    <img src="Sections/Bedroom/0200.jpg" alt="" class="reflect-img">
+                </div>
+                <span class="room-label">Bedroom</span>
+            </div>
+
+            <!-- Kitchen -->
+            <div class="prism-card" id="prism-kitchen" data-room="kitchen" data-color="255,200,60" data-video="assets/Videos/Kitchen.mp4">
+                <div class="prism-glow"></div>
+                <div class="prism-glass">
+                    <div class="prism-edge edge-t"></div>
+                    <div class="prism-edge edge-r"></div>
+                    <div class="prism-edge edge-b"></div>
+                    <div class="prism-edge edge-l"></div>
+                    <div class="prism-inner">
+                        <div class="room-img-wrap">
+                            <img src="Sections/Kitchen/0120.jpg" alt="Luxury Kitchen" class="room-img" loading="eager">
+                        </div>
+                        <div class="vol-light"></div>
+                    </div>
+                </div>
+                <div class="prism-reflect">
+                    <img src="Sections/Kitchen/0120.jpg" alt="" class="reflect-img">
+                </div>
+                <span class="room-label">Kitchen</span>
+            </div>
+
+            <!-- Washroom -->
+            <div class="prism-card" id="prism-washroom" data-room="washroom" data-color="220,220,255" data-video="assets/Videos/Washroom.mp4">
+                <div class="prism-glow"></div>
+                <div class="prism-glass">
+                    <div class="prism-edge edge-t"></div>
+                    <div class="prism-edge edge-r"></div>
+                    <div class="prism-edge edge-b"></div>
+                    <div class="prism-edge edge-l"></div>
+                    <div class="prism-inner">
+                        <div class="room-img-wrap">
+                            <img src="Sections/Washroom/0140.jpg" alt="Luxury Washroom" class="room-img" loading="eager">
+                        </div>
+                        <div class="vol-light"></div>
+                    </div>
+                </div>
+                <div class="prism-reflect">
+                    <img src="Sections/Washroom/0140.jpg" alt="" class="reflect-img">
+                </div>
+                <span class="room-label">Washroom</span>
+            </div>
+        </div>
+
+        <!-- Floating Action Buttons -->
+        <div class="fab-group" id="fabGroup">
+            <button class="fab-btn" id="contactBtn" aria-label="Contact">
+                <span class="fab-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </span>
+                <span class="fab-text">Contact</span>
+            </button>
+            <button class="fab-btn" id="accountBtn" aria-label="Account">
+                <span class="fab-icon">
+                    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="8" r="4"/>
+                        <path d="M20 21a8 8 0 1 0-16 0"/>
+                    </svg>
+                </span>
+                <span class="fab-text">Account</span>
+            </button>
+        </div>
+    </section>
+
+    <!-- ===== PHASE 3: ROOM VIDEO ===== -->
+    <div class="video-overlay" id="videoOverlay">
+        <button class="exit-btn" id="exitBtn" aria-label="Exit to home">
+            <span class="exit-icon">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M19 12H5"/>
+                    <path d="M12 19l-7-7 7-7"/>
+                </svg>
+            </span>
+            <span class="exit-label">Exit</span>
+        </button>
+        <video id="roomVideo" muted playsinline></video>
+
+        <!-- Room Text Overlay (appears after walkthrough ends) -->
+        <div class="room-text-overlay" id="roomTextOverlay">
+            <h2 class="room-text-heading" id="roomTextHeading"></h2>
+            <p class="room-text-desc" id="roomTextDesc"></p>
+        </div>
+    </div>
+
+    <!-- ===== CONTACT MODAL ===== -->
+    <div class="modal-overlay" id="contactModal">
+        <div class="modal-card contact-card">
+            <button class="modal-close" data-modal="contactModal" aria-label="Close">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+
+            <div class="modal-body">
+                <!-- Logo placeholder — replace src with your logo -->
+                <div class="modal-logo-wrap">
+                    <img src="assets/Logo.png" alt="Primekey Properties" class="modal-logo">
+                </div>
+
+                <h2 class="modal-company">PRIMEKEY PROPERTIES</h2>
+
+                <div class="contact-list">
+                    <div class="contact-item">
+                        <span class="ci-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7z"/>
+                                <circle cx="12" cy="9" r="2.5"/>
+                            </svg>
+                        </span>
+                        <div class="ci-text">
+                            <span class="ci-label">Address</span>
+                            <span class="ci-value">Ahmedabad, Gujarat, India</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="ci-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6A19.79 19.79 0 0 1 2.12 4.18 2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/>
+                            </svg>
+                        </span>
+                        <div class="ci-text">
+                            <span class="ci-label">Dealer Contact</span>
+                            <span class="ci-value">+91 XXXXX XXXXX</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="ci-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <rect x="2" y="4" width="20" height="16" rx="2"/>
+                                <path d="M22 4l-10 7L2 4"/>
+                            </svg>
+                        </span>
+                        <div class="ci-text">
+                            <span class="ci-label">Email</span>
+                            <span class="ci-value">contact@primekeyproperties.com</span>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <span class="ci-icon">
+                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/>
+                                <path d="M12 6v6l4 2"/>
+                            </svg>
+                        </span>
+                        <div class="ci-text">
+                            <span class="ci-label">Working Hours</span>
+                            <span class="ci-value">Mon – Sat<br>9:00 AM – 7:00 PM</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== AUTH MODAL ===== -->
+    <div class="modal-overlay" id="authModal">
+        <div class="modal-card auth-card">
+            <button class="modal-close" data-modal="authModal" aria-label="Close">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+
+            <div class="auth-tabs">
+                <button class="auth-tab active" data-tab="login">LOGIN</button>
+                <button class="auth-tab" data-tab="register">REGISTER</button>
+                <div class="tab-indicator" id="tabIndicator"></div>
+            </div>
+
+            <!-- Login Panel -->
+            <div class="auth-panel" id="loginPanel">
+                <form id="loginForm" novalidate>
+                    <div class="form-group">
+                        <input type="text" class="form-input" id="loginName" placeholder="Name" required>
+                    </div>
+
+                    <div class="form-toggle">
+                        <button type="button" class="toggle-opt active" data-mode="phone">Phone</button>
+                        <button type="button" class="toggle-opt" data-mode="email">Email</button>
+                    </div>
+
+                    <div class="form-group" id="loginPhoneGroup">
+                        <input type="tel" class="form-input" id="loginPhone" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group" id="loginEmailGroup" style="display:none">
+                        <input type="email" class="form-input" id="loginEmail" placeholder="Email Address">
+                    </div>
+
+                    <div class="form-row-between">
+                        <label class="form-check">
+                            <input type="checkbox" id="rememberMe">
+                            <span class="check-mark"></span>
+                            <span class="check-text">Remember Me</span>
+                        </label>
+                        <a href="#" class="forgot-link" onclick="return false;">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="form-btn">LOGIN</button>
+                </form>
+            </div>
+
+            <!-- Register Panel -->
+            <div class="auth-panel" id="registerPanel" style="display:none">
+                <form id="registerForm" novalidate>
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Full Name" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" class="form-input" placeholder="Phone Number" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" class="form-input" placeholder="Email Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Full Address" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="text" class="form-input" placeholder="Budget" required>
+                    </div>
+                    <div class="form-row-2">
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="State" required>
+                        </div>
+                        <div class="form-group">
+                            <input type="text" class="form-input" placeholder="City" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="form-btn">REGISTER</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "name": "primekey-properties",
+  "version": "1.0.0",
+  "description": "Primekey Properties — Luxury Homes. Exceptional Experiences.",
+  "private": true,
+  "scripts": {
+    "dev": "npx -y serve -l 3000 .",
+    "start": "npx -y serve ."
+  }
+}
